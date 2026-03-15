@@ -24,3 +24,4 @@ jobs:
       - name: Run Tests
         run: |
           python manage.py test
+          echo "Tests completed- Apoorva Paudel Roll 6"
