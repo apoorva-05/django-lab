@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Notes App</title>
+  </head>
+
+  <body>
+    <h2>Notes App (CRUD)</h2>
+
+    <h3>Add / Edit Note</h3>
+
+    <form method="POST">
+      {% csrf_token %} {{ form.as_p }}
+
+      <button type="submit">Save</button>
+    </form>
+
+    <hr />
+
+    <h3>All Notes</h3>
+
+    {% for note in notes %}
+
+    <p>
+      <b>{{ note.title }}</b><br />
+      {{ note.content }}
+    </p>
+
+    <a href="/edit/{{note.id}}/">Edit</a>
+
+    <a href="/delete/{{note.id}}/">Delete</a>
+
+    <hr />
+
+    {% endfor %}
+  </body>
+</html>
